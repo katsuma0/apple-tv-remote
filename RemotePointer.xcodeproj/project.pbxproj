@@ -1,0 +1,461 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5BFD8D7D5CBB9FED31F559FA /* Acceleration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3A1ECA8C6DA802CC144319 /* Acceleration.swift */; };
+		2886C08482E04DD1760D30D4 /* ButtonAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2E8F955FE9E6E17CFAC55A /* ButtonAction.swift */; };
+		7D7D4808EFDF337324A6C807 /* ClickCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74ED3405E1830494DD03835 /* ClickCounter.swift */; };
+		61CD76042041D4B7687F714E /* MotionInterpolator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3164AFCB58B902B1AFAB1C46 /* MotionInterpolator.swift */; };
+		54A135DC68CCEF16EFE3F6A2 /* OneEuroFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31118E765D05BC74F6482688 /* OneEuroFilter.swift */; };
+		E86D5284451CDF21B9252AA2 /* PointerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1615113D137B619AE99104 /* PointerEngine.swift */; };
+		684E4D837418BAAE0DB8E348 /* PointerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5421BFCB363B1F55DFCBC509 /* PointerSettings.swift */; };
+		A5FC3265779475EF535DB4E2 /* RemoteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B749F21711482416683FF00 /* RemoteButton.swift */; };
+		22A4CA3D7CF634967E5D0B6F /* RingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AC568E70530F89CDE2B8BE /* RingMath.swift */; };
+		0CC7A6CB90F0A12EE7F68DD1 /* ScreenClamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F8E18C17DFC95AC0A382768 /* ScreenClamp.swift */; };
+		8F0A4BFB0B8D83371F87252F /* EventPoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EC55D8E3C2C257C1CC576E /* EventPoster.swift */; };
+		2B758C6B9CCE137D122752B1 /* HIDButtonSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0D95CCA10686F88B8CAB300 /* HIDButtonSource.swift */; };
+		7B30FDE289471DEDD400D974 /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65963646AFE2AE80EB1623DF /* MenuContent.swift */; };
+		8AAAA2C83300A1E2C7441863 /* MultitouchSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A70EA7DAAC6A6D7095BB0B0 /* MultitouchSource.swift */; };
+		A685E3B8656E587E71F840C9 /* Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C94453ADD344DF664FFA5128 /* Permissions.swift */; };
+		66EF5DAFE2DA3D94BBC8325D /* RemoteController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D102B1733982DA86571547 /* RemoteController.swift */; };
+		6569FF14CBB99DD8A7B9F633 /* RemoteInputSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26F2A3AF02FEB5D83A7A1E85 /* RemoteInputSource.swift */; };
+		3305300FEB0B4B531014952D /* RemotePointerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24D2BF0E97EF402EEE40900 /* RemotePointerApp.swift */; };
+		8EADF22960062F481637ED12 /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3BC77F2CD476BF63BD1C1E /* SettingsStore.swift */; };
+		5BE9D519D0497482C0CEBF35 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 998B4C8FDCDE82D695DFCDCF /* SettingsView.swift */; };
+		780EFECE80D6BA8D67954B5D /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBF6778C0ADBDFF5626D6EA /* ShortcutRecorder.swift */; };
+		D744084C0C6D89779C343BE7 /* Acceleration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3A1ECA8C6DA802CC144319 /* Acceleration.swift */; };
+		4B57517A3E9D670D77935B17 /* ButtonAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD2E8F955FE9E6E17CFAC55A /* ButtonAction.swift */; };
+		4AE45CE7518F9C73545036F0 /* ClickCounter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74ED3405E1830494DD03835 /* ClickCounter.swift */; };
+		23B3DB01D36B596C8690D1A7 /* MotionInterpolator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3164AFCB58B902B1AFAB1C46 /* MotionInterpolator.swift */; };
+		EA002A226065F0622F64CA29 /* OneEuroFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31118E765D05BC74F6482688 /* OneEuroFilter.swift */; };
+		258C152EB2C17B7088FB501E /* PointerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF1615113D137B619AE99104 /* PointerEngine.swift */; };
+		EF700579DBFFB1B1ED20A4B9 /* PointerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5421BFCB363B1F55DFCBC509 /* PointerSettings.swift */; };
+		525EB11798B128791B8F7CE9 /* RemoteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B749F21711482416683FF00 /* RemoteButton.swift */; };
+		574A1CD4C0260430D56F083F /* RingMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2AC568E70530F89CDE2B8BE /* RingMath.swift */; };
+		5A64698F1792D782C7E86242 /* ScreenClamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F8E18C17DFC95AC0A382768 /* ScreenClamp.swift */; };
+		A17B0848228A7D14FE79C065 /* ButtonMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1067215D81883A66FDFA7B8E /* ButtonMappingTests.swift */; };
+		E82D96E5EFCB84612273BFC5 /* MathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5974BAAB3F49D368FCC69FA3 /* MathTests.swift */; };
+		51DA7E069DFB6FFB16B9284E /* PointerEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0689FFE9D80C2D26B5090DEA /* PointerEngineTests.swift */; };
+		5BB3F3C592B69420CCE138CA /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5634726B0516FF427620E44B /* TestSupport.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		8F3A1ECA8C6DA802CC144319 /* Acceleration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Acceleration.swift; sourceTree = "<group>"; };
+		CD2E8F955FE9E6E17CFAC55A /* ButtonAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonAction.swift; sourceTree = "<group>"; };
+		A74ED3405E1830494DD03835 /* ClickCounter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickCounter.swift; sourceTree = "<group>"; };
+		3164AFCB58B902B1AFAB1C46 /* MotionInterpolator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotionInterpolator.swift; sourceTree = "<group>"; };
+		31118E765D05BC74F6482688 /* OneEuroFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OneEuroFilter.swift; sourceTree = "<group>"; };
+		CF1615113D137B619AE99104 /* PointerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerEngine.swift; sourceTree = "<group>"; };
+		5421BFCB363B1F55DFCBC509 /* PointerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerSettings.swift; sourceTree = "<group>"; };
+		3B749F21711482416683FF00 /* RemoteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteButton.swift; sourceTree = "<group>"; };
+		D2AC568E70530F89CDE2B8BE /* RingMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingMath.swift; sourceTree = "<group>"; };
+		0F8E18C17DFC95AC0A382768 /* ScreenClamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenClamp.swift; sourceTree = "<group>"; };
+		B8EC55D8E3C2C257C1CC576E /* EventPoster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventPoster.swift; sourceTree = "<group>"; };
+		E0D95CCA10686F88B8CAB300 /* HIDButtonSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HIDButtonSource.swift; sourceTree = "<group>"; };
+		65963646AFE2AE80EB1623DF /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
+		8A70EA7DAAC6A6D7095BB0B0 /* MultitouchSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultitouchSource.swift; sourceTree = "<group>"; };
+		C94453ADD344DF664FFA5128 /* Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Permissions.swift; sourceTree = "<group>"; };
+		98D102B1733982DA86571547 /* RemoteController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteController.swift; sourceTree = "<group>"; };
+		26F2A3AF02FEB5D83A7A1E85 /* RemoteInputSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteInputSource.swift; sourceTree = "<group>"; };
+		F24D2BF0E97EF402EEE40900 /* RemotePointerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemotePointerApp.swift; sourceTree = "<group>"; };
+		3C3BC77F2CD476BF63BD1C1E /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		998B4C8FDCDE82D695DFCDCF /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		EEBF6778C0ADBDFF5626D6EA /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
+		1067215D81883A66FDFA7B8E /* ButtonMappingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonMappingTests.swift; sourceTree = "<group>"; };
+		5974BAAB3F49D368FCC69FA3 /* MathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MathTests.swift; sourceTree = "<group>"; };
+		0689FFE9D80C2D26B5090DEA /* PointerEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointerEngineTests.swift; sourceTree = "<group>"; };
+		5634726B0516FF427620E44B /* TestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+		588CB34AE98642743F765983 /* RemotePointer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RemotePointer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBE968EDD07626B7A7AA9BDA /* RemotePointerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RemotePointerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E503B88588DB8CA2F5F9AD82 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A08F0A6A88F4EC89040CF612 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4A9E7ECAD1E41B9097B2C9DC = {
+			isa = PBXGroup;
+			children = (
+				014E4FF1BE0CD4EA5FDD9F5F /* RemotePointer */,
+				13C77465A23800AAF8B63D0A /* RemotePointerTests */,
+				4688211A81A62493654CF8D7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		014E4FF1BE0CD4EA5FDD9F5F /* RemotePointer */ = {
+			isa = PBXGroup;
+			children = (
+				9E3A958A38D69AEA31076FE1 /* Core */,
+				0FE3C73F02347A26360D82EF /* App */,
+			);
+			path = RemotePointer;
+			sourceTree = "<group>";
+		};
+		9E3A958A38D69AEA31076FE1 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				8F3A1ECA8C6DA802CC144319 /* Acceleration.swift */,
+				CD2E8F955FE9E6E17CFAC55A /* ButtonAction.swift */,
+				A74ED3405E1830494DD03835 /* ClickCounter.swift */,
+				3164AFCB58B902B1AFAB1C46 /* MotionInterpolator.swift */,
+				31118E765D05BC74F6482688 /* OneEuroFilter.swift */,
+				CF1615113D137B619AE99104 /* PointerEngine.swift */,
+				5421BFCB363B1F55DFCBC509 /* PointerSettings.swift */,
+				3B749F21711482416683FF00 /* RemoteButton.swift */,
+				D2AC568E70530F89CDE2B8BE /* RingMath.swift */,
+				0F8E18C17DFC95AC0A382768 /* ScreenClamp.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		0FE3C73F02347A26360D82EF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B8EC55D8E3C2C257C1CC576E /* EventPoster.swift */,
+				E0D95CCA10686F88B8CAB300 /* HIDButtonSource.swift */,
+				65963646AFE2AE80EB1623DF /* MenuContent.swift */,
+				8A70EA7DAAC6A6D7095BB0B0 /* MultitouchSource.swift */,
+				C94453ADD344DF664FFA5128 /* Permissions.swift */,
+				98D102B1733982DA86571547 /* RemoteController.swift */,
+				26F2A3AF02FEB5D83A7A1E85 /* RemoteInputSource.swift */,
+				F24D2BF0E97EF402EEE40900 /* RemotePointerApp.swift */,
+				3C3BC77F2CD476BF63BD1C1E /* SettingsStore.swift */,
+				998B4C8FDCDE82D695DFCDCF /* SettingsView.swift */,
+				EEBF6778C0ADBDFF5626D6EA /* ShortcutRecorder.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		13C77465A23800AAF8B63D0A /* RemotePointerTests */ = {
+			isa = PBXGroup;
+			children = (
+				1067215D81883A66FDFA7B8E /* ButtonMappingTests.swift */,
+				5974BAAB3F49D368FCC69FA3 /* MathTests.swift */,
+				0689FFE9D80C2D26B5090DEA /* PointerEngineTests.swift */,
+				5634726B0516FF427620E44B /* TestSupport.swift */,
+			);
+			path = RemotePointerTests;
+			sourceTree = "<group>";
+		};
+		4688211A81A62493654CF8D7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				588CB34AE98642743F765983 /* RemotePointer.app */,
+				DBE968EDD07626B7A7AA9BDA /* RemotePointerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9402B978DC865498CE198BBB /* RemotePointer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4BD0BFBDE0D101169D09F7D3 /* Build configuration list for PBXNativeTarget "RemotePointer" */;
+			buildPhases = (
+				CED1D8C2A711E64B3FA38062 /* Sources */,
+				E503B88588DB8CA2F5F9AD82 /* Frameworks */,
+				B90248296684F4B9D9A7FA70 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RemotePointer;
+			productName = RemotePointer;
+			productReference = 588CB34AE98642743F765983 /* RemotePointer */;
+			productType = "com.apple.product-type.application";
+		};
+		81FB7D8C034B85433CD4C05D /* RemotePointerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E9508B38DD31A32DEBE285B /* Build configuration list for PBXNativeTarget "RemotePointerTests" */;
+			buildPhases = (
+				192843CB3F8C28009FA2B5C5 /* Sources */,
+				A08F0A6A88F4EC89040CF612 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RemotePointerTests;
+			productName = RemotePointerTests;
+			productReference = DBE968EDD07626B7A7AA9BDA /* RemotePointerTests */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 24DF83E70DFC898B71CD8E2E /* Build configuration list for PBXProject "RemotePointer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4A9E7ECAD1E41B9097B2C9DC;
+			productRefGroup = 4688211A81A62493654CF8D7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9402B978DC865498CE198BBB /* RemotePointer */,
+				81FB7D8C034B85433CD4C05D /* RemotePointerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B90248296684F4B9D9A7FA70 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CED1D8C2A711E64B3FA38062 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BFD8D7D5CBB9FED31F559FA /* Acceleration.swift in Sources */,
+				2886C08482E04DD1760D30D4 /* ButtonAction.swift in Sources */,
+				7D7D4808EFDF337324A6C807 /* ClickCounter.swift in Sources */,
+				61CD76042041D4B7687F714E /* MotionInterpolator.swift in Sources */,
+				54A135DC68CCEF16EFE3F6A2 /* OneEuroFilter.swift in Sources */,
+				E86D5284451CDF21B9252AA2 /* PointerEngine.swift in Sources */,
+				684E4D837418BAAE0DB8E348 /* PointerSettings.swift in Sources */,
+				A5FC3265779475EF535DB4E2 /* RemoteButton.swift in Sources */,
+				22A4CA3D7CF634967E5D0B6F /* RingMath.swift in Sources */,
+				0CC7A6CB90F0A12EE7F68DD1 /* ScreenClamp.swift in Sources */,
+				8F0A4BFB0B8D83371F87252F /* EventPoster.swift in Sources */,
+				2B758C6B9CCE137D122752B1 /* HIDButtonSource.swift in Sources */,
+				7B30FDE289471DEDD400D974 /* MenuContent.swift in Sources */,
+				8AAAA2C83300A1E2C7441863 /* MultitouchSource.swift in Sources */,
+				A685E3B8656E587E71F840C9 /* Permissions.swift in Sources */,
+				66EF5DAFE2DA3D94BBC8325D /* RemoteController.swift in Sources */,
+				6569FF14CBB99DD8A7B9F633 /* RemoteInputSource.swift in Sources */,
+				3305300FEB0B4B531014952D /* RemotePointerApp.swift in Sources */,
+				8EADF22960062F481637ED12 /* SettingsStore.swift in Sources */,
+				5BE9D519D0497482C0CEBF35 /* SettingsView.swift in Sources */,
+				780EFECE80D6BA8D67954B5D /* ShortcutRecorder.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		192843CB3F8C28009FA2B5C5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D744084C0C6D89779C343BE7 /* Acceleration.swift in Sources */,
+				4B57517A3E9D670D77935B17 /* ButtonAction.swift in Sources */,
+				4AE45CE7518F9C73545036F0 /* ClickCounter.swift in Sources */,
+				23B3DB01D36B596C8690D1A7 /* MotionInterpolator.swift in Sources */,
+				EA002A226065F0622F64CA29 /* OneEuroFilter.swift in Sources */,
+				258C152EB2C17B7088FB501E /* PointerEngine.swift in Sources */,
+				EF700579DBFFB1B1ED20A4B9 /* PointerSettings.swift in Sources */,
+				525EB11798B128791B8F7CE9 /* RemoteButton.swift in Sources */,
+				574A1CD4C0260430D56F083F /* RingMath.swift in Sources */,
+				5A64698F1792D782C7E86242 /* ScreenClamp.swift in Sources */,
+				A17B0848228A7D14FE79C065 /* ButtonMappingTests.swift in Sources */,
+				E82D96E5EFCB84612273BFC5 /* MathTests.swift in Sources */,
+				51DA7E069DFB6FFB16B9284E /* PointerEngineTests.swift in Sources */,
+				5BB3F3C592B69420CCE138CA /* TestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		21DF9515E57564E494EDB0F6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		37662912BED01811DF2952D7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CCCF20B535F81D12EDF4AAF7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Remote Pointer";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.remotepointer.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		801ECA245589F8B937647DE4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Remote Pointer";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.remotepointer.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		4CBA31A9819112E09057827C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.remotepointer.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		776258D50B5B4BCC71E36E12 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.remotepointer.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		24DF83E70DFC898B71CD8E2E /* Build configuration list for PBXProject "RemotePointer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				21DF9515E57564E494EDB0F6 /* Debug */,
+				37662912BED01811DF2952D7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4BD0BFBDE0D101169D09F7D3 /* Build configuration list for PBXNativeTarget "RemotePointer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCCF20B535F81D12EDF4AAF7 /* Debug */,
+				801ECA245589F8B937647DE4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E9508B38DD31A32DEBE285B /* Build configuration list for PBXNativeTarget "RemotePointerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CBA31A9819112E09057827C /* Debug */,
+				776258D50B5B4BCC71E36E12 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

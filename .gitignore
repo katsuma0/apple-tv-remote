@@ -4,3 +4,5 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 discovery-log.txt
+build/
+*.xcodeproj/project.xcworkspace/
