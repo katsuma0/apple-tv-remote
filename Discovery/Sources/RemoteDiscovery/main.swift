@@ -12,6 +12,10 @@
 // Usage:
 //   swift run RemoteDiscovery          listen to likely remotes only
 //   swift run RemoteDiscovery --all    listen to every HID device (noisy)
+//   Add --elements to also dump report descriptors and element lists.
+//
+// A third probe asks the private MultitouchSupport framework for touch
+// frames, since macOS may claim the remote's touch surface for itself.
 //
 // Type a note and press Return at any time to drop a marker into the log.
 
@@ -20,6 +24,8 @@ import Foundation
 import GameController
 import IOKit
 import IOKit.hid
+
+let dumpDetails = CommandLine.arguments.contains("--elements")
 
 // MARK: - Logging
 
@@ -277,26 +283,27 @@ final class HIDProbe {
             + " primary=\(hex(primaryPage))/\(hex(primaryUsage))")
         guard candidate else { return }
 
-        if let pairs = IOHIDDeviceGetProperty(device, kIOHIDDeviceUsagePairsKey as CFString) as? [[String: Any]] {
-            let rendered = pairs.map { pair -> String in
-                let page = (pair[kIOHIDDeviceUsagePageKey] as? NSNumber)?.intValue ?? -1
-                let usage = (pair[kIOHIDDeviceUsageKey] as? NSNumber)?.intValue ?? -1
-                return "\(hex(page))/\(hex(usage))"
+        if dumpDetails {
+            if let pairs = IOHIDDeviceGetProperty(device, kIOHIDDeviceUsagePairsKey as CFString) as? [[String: Any]] {
+                let rendered = pairs.map { pair -> String in
+                    let page = (pair[kIOHIDDeviceUsagePageKey] as? NSNumber)?.intValue ?? -1
+                    let usage = (pair[kIOHIDDeviceUsageKey] as? NSNumber)?.intValue ?? -1
+                    return "\(hex(page))/\(hex(usage))"
+                }
+                log("    usage pairs: " + rendered.joined(separator: ", "))
             }
-            log("    usage pairs: " + rendered.joined(separator: ", "))
-        }
 
-        if let descriptor = IOHIDDeviceGetProperty(device, kIOHIDReportDescriptorKey as CFString) as? Data {
-            let rendered = descriptor.map { byte -> String in
-                let digits = String(byte, radix: 16, uppercase: true)
-                return digits.count == 1 ? "0" + digits : digits
+            if let descriptor = IOHIDDeviceGetProperty(device, kIOHIDReportDescriptorKey as CFString) as? Data {
+                let rendered = descriptor.map { byte -> String in
+                    let digits = String(byte, radix: 16, uppercase: true)
+                    return digits.count == 1 ? "0" + digits : digits
+                }
+                log("    report descriptor (\(descriptor.count) bytes): " + rendered.joined(separator: " "))
+            } else {
+                log("    report descriptor: not available")
             }
-            log("    report descriptor (\(descriptor.count) bytes): " + rendered.joined(separator: " "))
-        } else {
-            log("    report descriptor: not available")
+            dumpElements(of: device)
         }
-
-        dumpElements(of: device)
 
         let tag = "\"\(name)\" \(hex(vendor)):\(hex(product))"
         let size = max(intProperty(device, kIOHIDMaxInputReportSizeKey) ?? 0, 64)
@@ -409,6 +416,138 @@ final class GameControllerProbe {
     }
 }
 
+// MARK: - Multitouch probe (private framework, discovery only)
+
+struct MTPoint {
+    var x: Float
+    var y: Float
+}
+
+struct MTVector {
+    var position: MTPoint
+    var velocity: MTPoint
+}
+
+struct MTTouch {
+    var frame: Int32
+    var timestamp: Double
+    var identifier: Int32
+    var state: Int32
+    var fingerID: Int32
+    var handID: Int32
+    var normalized: MTVector
+    var size: Float
+    var zero1: Int32
+    var angle: Float
+    var majorAxis: Float
+    var minorAxis: Float
+    var absolute: MTVector
+    var zero2: Int32
+    var zero3: Int32
+    var density: Float
+}
+
+typealias MTContactCallback = @convention(c) (
+    UnsafeMutableRawPointer?, UnsafeMutableRawPointer?, Int32, Double, Int32) -> Int32
+typealias MTCreateListFn = @convention(c) () -> UnsafeRawPointer?
+typealias MTRegisterFn = @convention(c) (UnsafeRawPointer?, MTContactCallback) -> Void
+typealias MTStartFn = @convention(c) (UnsafeRawPointer?, Int32) -> Int32
+typealias MTIsBuiltInFn = @convention(c) (UnsafeRawPointer?) -> UInt8
+typealias MTGetInt32Fn = @convention(c) (UnsafeRawPointer?, UnsafeMutablePointer<Int32>) -> Int32
+typealias MTGetDimensionsFn = @convention(c) (
+    UnsafeRawPointer?, UnsafeMutablePointer<Int32>, UnsafeMutablePointer<Int32>) -> Int32
+
+var multitouchLabels: [UInt: String] = [:]
+
+let multitouchCallback: MTContactCallback = { device, touches, count, _, frame in
+    let key = UInt(bitPattern: device)
+    var lines: [String] = []
+    if let touches, count > 0 {
+        let typed = touches.assumingMemoryBound(to: MTTouch.self)
+        for index in 0..<Int(count) {
+            let touch = typed[index]
+            lines.append(String(
+                format: "id=%d state=%d norm=(%.4f, %.4f) mm=(%.2f, %.2f) size=%.3f",
+                touch.identifier, touch.state,
+                touch.normalized.position.x, touch.normalized.position.y,
+                touch.absolute.position.x, touch.absolute.position.y, touch.size))
+        }
+    }
+    DispatchQueue.main.async {
+        let label = multitouchLabels[key] ?? "unknown"
+        if lines.isEmpty {
+            log("MT FRAME \(label) frame=\(frame) touches=0")
+        }
+        for line in lines {
+            log("MT TOUCH \(label) frame=\(frame) \(line)")
+        }
+    }
+    return 0
+}
+
+final class MultitouchProbe {
+    private let library = dlopen(
+        "/System/Library/PrivateFrameworks/MultitouchSupport.framework/MultitouchSupport", RTLD_NOW)
+    private var timer: Timer?
+    private var lists: [CFArray] = []
+
+    private func symbol<T>(_ name: String, as type: T.Type) -> T? {
+        guard let library, let pointer = dlsym(library, name) else { return nil }
+        return unsafeBitCast(pointer, to: type)
+    }
+
+    func start() {
+        guard library != nil else {
+            log("MT: MultitouchSupport could not be loaded.")
+            return
+        }
+        scan()
+        timer = Timer.scheduledTimer(withTimeInterval: 3, repeats: true) { [weak self] _ in
+            self?.scan()
+        }
+    }
+
+    private func scan() {
+        guard let createList = symbol("MTDeviceCreateList", as: MTCreateListFn.self),
+              let register = symbol("MTRegisterContactFrameCallback", as: MTRegisterFn.self),
+              let startDevice = symbol("MTDeviceStart", as: MTStartFn.self) else {
+            if multitouchLabels.isEmpty { log("MT: required symbols are missing.") }
+            timer?.invalidate()
+            return
+        }
+        guard let raw = createList() else { return }
+        let list = Unmanaged<CFArray>.fromOpaque(raw).takeRetainedValue()
+        var foundNew = false
+        for index in 0..<CFArrayGetCount(list) {
+            guard let device = CFArrayGetValueAtIndex(list, index) else { continue }
+            let key = UInt(bitPattern: device)
+            guard multitouchLabels[key] == nil else { continue }
+            foundNew = true
+
+            var builtIn = "?"
+            if let isBuiltIn = symbol("MTDeviceIsBuiltIn", as: MTIsBuiltInFn.self) {
+                builtIn = isBuiltIn(device) != 0 ? "yes" : "no"
+            }
+            var family: Int32 = -1
+            if let getFamily = symbol("MTDeviceGetFamilyID", as: MTGetInt32Fn.self) {
+                _ = getFamily(device, &family)
+            }
+            var width: Int32 = -1
+            var height: Int32 = -1
+            if let getSize = symbol("MTDeviceGetSensorSurfaceDimensions", as: MTGetDimensionsFn.self) {
+                _ = getSize(device, &width, &height)
+            }
+            let label = "dev\(multitouchLabels.count)(family=\(family) builtIn=\(builtIn))"
+            multitouchLabels[key] = label
+            log("MT DEVICE \(label) surface=\(width)x\(height) (hundredths of mm)")
+            register(device, multitouchCallback)
+            let result = startDevice(device, 0)
+            log("MT DEVICE \(label) started, result=\(result)")
+        }
+        if foundNew { lists.append(list) }
+    }
+}
+
 // MARK: - Main
 
 let listenToEverything = CommandLine.arguments.contains("--all")
@@ -444,6 +583,9 @@ hidProbe.start()
 
 let gameControllerProbe = GameControllerProbe()
 gameControllerProbe.start()
+
+let multitouchProbe = MultitouchProbe()
+multitouchProbe.start()
 
 FileHandle.standardInput.readabilityHandler = { handle in
     let data = handle.availableData
